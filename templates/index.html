@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>
+        BISINDO Recognition
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- HEADER -->
+
+        <div class="header">
+
+            <h1>
+                BISINDO 
+            </h1>
+
+            <p>
+                Pengenalan Bahasa Isyarat Indonesia
+            </p>
+
+        </div>
+
+        <!-- MODE BUTTON -->
+
+        <div class="mode-box">
+
+            <button
+                id="btnHuruf"
+                class="active">
+
+                Huruf
+
+            </button>
+
+            <button
+                id="btnAngka">
+
+                Angka
+
+            </button>
+
+            <button
+                id="btnKata">
+
+                Kata
+
+            </button>
+
+        </div>
+
+        <!-- CAMERA -->
+
+        <div class="camera-card">
+
+            <video
+                id="video"
+                autoplay
+                muted
+                playsinline>
+            </video>
+
+            <canvas
+                id="canvas">
+            </canvas>
+
+            <div class="camera-overlay">
+
+                <div id="fps">
+                    FPS : 0
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RESULT -->
+
+        <div class="result-card">
+
+            <!-- MODE -->
+
+            <div class="result-box">
+
+                <span class="label">
+                    MODE
+                </span>
+
+                <h2 id="modeText">
+                    Huruf
+                </h2>
+
+            </div>
+
+            <!-- PREDIKSI -->
+
+            <div class="result-box">
+
+                <span class="label">
+                    PREDIKSI
+                </span>
+
+                <h1 id="prediction">
+                    -
+                </h1>
+
+            </div>
+
+            <!-- CONFIDENCE -->
+
+            <div class="result-box">
+
+                <span class="label">
+                    CONFIDENCE
+                </span>
+
+                <h2 id="confidence">
+                    0 %
+                </h2>
+
+            </div>
+
+        </div>
+
+        <!-- PROGRESS KATA -->
+
+        <div
+            id="wordProgressCard"
+            class="progress-card">
+
+            <div class="progress-header">
+
+                <span>
+                    Progress Kata
+                </span>
+
+                <span
+                    id="frameCount">
+
+                    0 / 30
+
+                </span>
+
+            </div>
+
+            <div class="progress">
+
+                <div
+                    id="progressBar"
+                    class="progress-fill">
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- HISTORY -->
+
+        <div class="history-card">
+
+            <h3>
+                Riwayat Prediksi
+            </h3>
+
+            <ul id="history">
+
+            </ul>
+
+        </div>
+
+        <!-- FOOTER -->
+
+        <div class="footer">
+
+            <p>
+                Politeknik Negeri Lhokseumawe 
+                © 2026
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- MEDIAPIPE -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+
+    <!-- DASHBOARD -->
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,566 @@
+/* ==========================
+   RESET
+========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,
+body{
+    width:100%;
+    min-height:100vh;
+}
+
+/* ==========================
+   BODY
+========================== */
+
+body{
+
+    font-family:
+    "Segoe UI",
+    sans-serif;
+
+    background:
+    linear-gradient(
+        135deg,
+        #020617,
+        #0f172a,
+        #1e293b
+    );
+
+    color:white;
+
+    padding:30px;
+}
+
+/* ==========================
+   CONTAINER
+========================== */
+
+.container{
+
+    width:100%;
+
+    max-width:1400px;
+
+    margin:auto;
+}
+
+/* ==========================
+   HEADER
+========================== */
+
+.header{
+
+    text-align:center;
+
+    margin-bottom:25px;
+}
+
+.header h1{
+
+    font-size:3rem;
+
+    font-weight:700;
+
+    background:
+    linear-gradient(
+        90deg,
+        #00e5ff,
+        #6366f1
+    );
+
+    -webkit-background-clip:text;
+
+    -webkit-text-fill-color:
+    transparent;
+}
+
+.header p{
+
+    margin-top:10px;
+
+    color:#94a3b8;
+
+    font-size:1rem;
+}
+
+/* ==========================
+   MODE BUTTON
+========================== */
+
+.mode-box{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:15px;
+
+    margin-bottom:25px;
+
+    flex-wrap:wrap;
+}
+
+.mode-box button{
+
+    border:none;
+
+    outline:none;
+
+    cursor:pointer;
+
+    color:white;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    padding:
+    12px 30px;
+
+    border-radius:12px;
+
+    background:
+    rgba(
+        255,
+        255,
+        255,
+        0.08
+    );
+
+    transition:.3s;
+}
+
+.mode-box button:hover{
+
+    transform:
+    translateY(-3px);
+
+    background:
+    rgba(
+        255,
+        255,
+        255,
+        0.15
+    );
+}
+
+.mode-box button.active{
+
+    background:
+    linear-gradient(
+        90deg,
+        #00e5ff,
+        #6366f1
+    );
+
+    box-shadow:
+    0 0 20px
+    rgba(
+        0,
+        229,
+        255,
+        .5
+    );
+}
+
+/* ==========================
+   CAMERA
+========================== */
+
+.camera-card{
+
+    position:relative;
+
+    overflow:hidden;
+
+    border-radius:24px;
+
+    background:
+    rgba(
+        255,
+        255,
+        255,
+        0.05
+    );
+
+    border:
+    1px solid rgba(
+        255,
+        255,
+        255,
+        0.1
+    );
+
+    backdrop-filter:
+    blur(15px);
+
+    box-shadow:
+    0 20px 40px
+    rgba(
+        0,
+        0,
+        0,
+        .4
+    );
+}
+
+#video{
+
+    width:100%;
+
+    display:block;
+
+    transform:scaleX(-1);
+}
+
+#canvas{
+
+    position:absolute;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    pointer-events:none;
+}
+
+/* ==========================
+   FPS
+========================== */
+
+.camera-overlay{
+
+    position:absolute;
+
+    top:15px;
+    left:15px;
+
+    background:
+    rgba(
+        0,
+        0,
+        0,
+        .5
+    );
+
+    padding:
+    10px 15px;
+
+    border-radius:10px;
+
+    backdrop-filter:
+    blur(10px);
+}
+
+#fps{
+
+    color:#00e5ff;
+
+    font-weight:600;
+}
+
+/* ==========================
+   RESULT CARD
+========================== */
+
+.result-card{
+
+    margin-top:25px;
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(3,1fr);
+
+    gap:20px;
+}
+
+.result-box{
+
+    background:
+    rgba(
+        255,
+        255,
+        255,
+        0.05
+    );
+
+    border:
+    1px solid rgba(
+        255,
+        255,
+        255,
+        0.08
+    );
+
+    backdrop-filter:
+    blur(15px);
+
+    border-radius:20px;
+
+    padding:25px;
+
+    text-align:center;
+}
+
+.label{
+
+    display:block;
+
+    color:#94a3b8;
+
+    margin-bottom:10px;
+
+    font-size:13px;
+
+    letter-spacing:1px;
+}
+
+#modeText{
+
+    color:#fbbf24;
+}
+
+#prediction{
+
+    font-size:4rem;
+
+    color:#00e5ff;
+
+    text-shadow:
+    0 0 25px
+    rgba(
+        0,
+        229,
+        255,
+        .7
+    );
+}
+
+#confidence{
+
+    color:#22c55e;
+}
+
+/* ==========================
+   PROGRESS KATA
+========================== */
+
+.progress-card{
+
+    display:none;
+
+    margin-top:25px;
+
+    padding:20px;
+
+    border-radius:20px;
+
+    background:
+    rgba(
+        255,
+        255,
+        255,
+        0.05
+    );
+
+    border:
+    1px solid rgba(
+        255,
+        255,
+        255,
+        0.08
+    );
+}
+
+.progress-header{
+
+    display:flex;
+
+    justify-content:
+    space-between;
+
+    align-items:center;
+
+    margin-bottom:12px;
+
+    color:#cbd5e1;
+}
+
+.progress{
+
+    width:100%;
+
+    height:14px;
+
+    background:
+    rgba(
+        255,
+        255,
+        255,
+        0.1
+    );
+
+    border-radius:999px;
+
+    overflow:hidden;
+}
+
+.progress-fill{
+
+    width:0%;
+
+    height:100%;
+
+    background:
+    linear-gradient(
+        90deg,
+        #00e5ff,
+        #6366f1
+    );
+
+    transition:.3s;
+}
+
+/* ==========================
+   HISTORY
+========================== */
+
+.history-card{
+
+    margin-top:25px;
+
+    padding:25px;
+
+    border-radius:20px;
+
+    background:
+    rgba(
+        255,
+        255,
+        255,
+        0.05
+    );
+
+    border:
+    1px solid rgba(
+        255,
+        255,
+        255,
+        0.08
+    );
+}
+
+.history-card h3{
+
+    margin-bottom:15px;
+}
+
+#history{
+
+    list-style:none;
+}
+
+#history li{
+
+    margin-bottom:10px;
+
+    padding:12px;
+
+    border-radius:10px;
+
+    background:
+    rgba(
+        255,
+        255,
+        255,
+        0.05
+    );
+
+    color:#e2e8f0;
+}
+
+/* ==========================
+   FOOTER
+========================== */
+
+.footer{
+
+    margin-top:25px;
+
+    text-align:center;
+
+    color:#64748b;
+
+    font-size:14px;
+}
+
+/* ==========================
+   SCROLLBAR
+========================== */
+
+::-webkit-scrollbar{
+
+    width:8px;
+}
+
+::-webkit-scrollbar-track{
+
+    background:#0f172a;
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#00e5ff;
+
+    border-radius:999px;
+}
+
+/* ==========================
+   RESPONSIVE
+========================== */
+
+@media(max-width:900px){
+
+    .result-card{
+
+        grid-template-columns:
+        1fr;
+    }
+
+    #prediction{
+
+        font-size:3rem;
+    }
+
+    .mode-box button{
+
+        width:100%;
+    }
+}
+
+@media(max-width:600px){
+
+    body{
+
+        padding:15px;
+    }
+
+    .header h1{
+
+        font-size:2.2rem;
+    }
+
+    #prediction{
+
+        font-size:2.5rem;
+    }
+}
